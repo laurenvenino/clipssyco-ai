@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClipssyCo AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+margin: 0;
+background: #10101a;
+color: white;
+font-family: Arial, sans-serif;
+}
+header {
+padding: 22px 7%;
+border-bottom: 1px solid #29293b;
+font-size: 23px;
+font-weight: bold;
+}
+header span { color: #a78bfa; }
+main {
+max-width: 900px;
+margin: 55px auto;
+padding: 20px;
+}
+h1 { font-size: 38px; margin-bottom: 10px; }
+p { color: #aaaabd; }
+.upload {
+margin-top: 35px;
+padding: 45px 20px;
+border: 2px dashed #7958d8;
+border-radius: 18px;
+text-align: center;
+background: #191827;
+}
+button {
+background: #8b5cf6;
+border: 0;
+color: white;
+padding: 13px 23px;
+border-radius: 9px;
+font-weight: bold;
+cursor: pointer;
+}
+button:hover { background: #7042d9; }
+input { margin: 20px 0; }
+.panel {
+background: #191827;
+border: 1px solid #303047;
+padding: 22px;
+border-radius: 15px;
+margin-top: 25px;
+}
+#status { color: #bda6ff; margin-top: 15px; }
+</style>
+</head>
+<body>
+<header>Clipssy<span>Co</span> AI</header>
+<main>
+<h1>Turn long videos into viral moments.</h1>
+<p>Your personal AI clipping studio. Create Shorts from your favorite videos.</p>
+
+<div class="upload">
+<h2>Upload your video</h2>
+<p>Choose a video to start creating clips.</p>
+<input type="file" id="video" accept="video/*">
+<br>
+<button onclick="loadVideo()">Upload Video</button>
+<p id="status">No video selected yet.</p>
+</div>
+
+<div class="panel">
+<h2>Your editing studio</h2>
+<p>Video preview</p>
+<video id="preview" controls style="width:100%;display:none;border-radius:10px"></video>
+<p>Clip length</p>
+<select id="duration">
+<option value="15">15 seconds</option>
+<option value="30">30 seconds</option>
+<option value="45">45 seconds</option>
+<option value="60">60 seconds</option>
+</select>
+</div>
+</main>
+
+<script>
+let videoURL = null;
+
+function loadVideo() {
+const file = document.getElementById("video").files[0];
+if (!file) {
+document.getElementById("status").textContent = "Please choose a video first.";
+return;
+}
+
+if (videoURL) URL.revokeObjectURL(videoURL);
+videoURL = URL.createObjectURL(file);
+
+const preview = document.getElementById("preview");
+preview.src = videoURL;
+preview.style.display = "block";
+
+document.getElementById("status").textContent =
+"Video loaded: " + file.name;
+}
+</script>
+</body>
+</html>
