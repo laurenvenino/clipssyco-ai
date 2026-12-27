@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ClipssyCo AI</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
@@ -15,7 +16,9 @@
 --panel: #120d20;
 --muted: #a49bb5;
 }
+
 * { box-sizing: border-box; }
+
 body {
 margin: 0;
 background:
@@ -26,6 +29,7 @@ color: white;
 font-family: Inter, Arial, sans-serif;
 min-height: 100vh;
 }
+
 header {
 display: flex;
 justify-content: space-between;
@@ -34,15 +38,18 @@ padding: 22px 7%;
 border-bottom: 1px solid #ffffff13;
 background: #090611aa;
 }
+
 .logo {
 font-size: 29px;
 font-weight: 900;
 letter-spacing: -1.5px;
 }
+
 .logo span {
 color: var(--bright);
 text-shadow: 0 0 18px #a855f7;
 }
+
 .logo small {
 display: block;
 font-size: 9px;
@@ -50,6 +57,7 @@ letter-spacing: 5px;
 color: #a99abf;
 margin-top: 3px;
 }
+
 .status {
 color: #c4a4ed;
 background: #a855f71c;
@@ -58,59 +66,82 @@ padding: 9px 14px;
 border-radius: 30px;
 font-size: 11px;
 }
+
 main {
 max-width: 1100px;
 margin: auto;
 padding: 65px 22px 90px;
 }
-.hero { text-align: center; margin-bottom: 48px; }
+
+.hero {
+text-align: center;
+margin-bottom: 48px;
+}
+
 .eyebrow {
 color: #c084fc;
 font-size: 11px;
 letter-spacing: 4px;
 font-weight: 800;
 }
+
 h1 {
 font-size: clamp(38px, 7vw, 68px);
 line-height: 1.05;
 letter-spacing: -3px;
 margin: 18px 0;
 }
+
 h1 span {
 background: linear-gradient(90deg,#fff,#c084fc,#9333ea);
 -webkit-background-clip: text;
 color: transparent;
 }
+
 .subtitle {
 color: var(--muted);
 font-size: 15px;
 line-height: 1.7;
 }
+
 .steps {
 display: grid;
 grid-template-columns: repeat(3,1fr);
 gap: 15px;
 margin-bottom: 25px;
 }
+
 .step {
 background: #ffffff08;
 border: 1px solid #ffffff15;
 border-radius: 15px;
 padding: 17px;
 }
+
 .step.active {
 border-color: #a855f7;
 background: #a855f715;
 box-shadow: 0 0 25px #9333ea18;
 }
+
 .number {
 color: #c084fc;
 font-size: 11px;
 font-weight: 800;
 letter-spacing: 2px;
 }
-.step h3 { font-size: 14px; margin: 9px 0 5px; }
-.step p { color: var(--muted); font-size: 11px; margin: 0; }
+
+.step h3 {
+font-size: 14px;
+margin: 9px 0 5px;
+}
+
+.step p {
+color: var(--muted);
+font-size: 11px;
+margin: 0;
+}
+
 .panel {
 background: linear-gradient(145deg,#191027,#0e0a18);
 border: 1px solid #a855f73b;
@@ -118,12 +149,19 @@ border-radius: 22px;
 padding: 30px;
 box-shadow: 0 20px 70px #0008, 0 0 35px #9333ea12;
 }
+
 .panel-title {
 font-size: 20px;
 font-weight: 800;
 margin-bottom: 7px;
 }
-.panel-desc { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+
+.panel-desc {
+color: var(--muted);
+font-size: 13px;
+margin-bottom: 24px;
+}
+
 .upload {
 display: block;
 border: 1px dashed #a855f780;
@@ -132,21 +170,31 @@ border-radius: 16px;
 text-align: center;
 padding: 38px 15px;
 cursor: pointer;
-transition: .2s;
 }
+
 .upload:hover {
 background: #a855f71c;
 border-color: #d8b4fe;
-box-shadow: 0 0 30px #9333ea20;
 }
+
 .upload-icon {
 font-size: 34px;
 color: #c084fc;
 margin-bottom: 12px;
 }
-.upload strong { display: block; font-size: 15px; }
-.upload p { color: var(--muted); font-size: 12px; }
+
+.upload strong {
+display: block;
+font-size: 15px;
+}
+
+.upload p {
+color: var(--muted);
+font-size: 12px;
+}
+
 input[type=file] { display: none; }
+
 button {
 border: 0;
 border-radius: 10px;
@@ -159,24 +207,76 @@ cursor: pointer;
 box-shadow: 0 0 22px #9333ea40;
 transition: .2s;
 }
-button:hover { transform: translateY(-2px); box-shadow: 0 0 30px #a855f780; }
-button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
-.actions { display: flex; justify-content: center; margin-top: 20px; }
-#fileName { color: #d8b4fe; font-size: 12px; margin-top: 14px; }
+
+button:hover {
+transform: translateY(-2px);
+}
+
+button:disabled {
+opacity: .45;
+cursor: not-allowed;
+transform: none;
+}
+
+.actions {
+display: flex;
+justify-content: center;
+margin-top: 20px;
+flex-wrap: wrap;
+gap: 12px;
+}
+
+#fileName, #message {
+color: #d8b4fe;
+font-size: 12px;
+margin-top: 14px;
+text-align: center;
+line-height: 1.6;
+}
+
 video {
 display: none;
 width: 100%;
-max-height: 400px;
+max-height: 430px;
 margin-top: 20px;
 border-radius: 12px;
 background: black;
 }
+
+#resultArea {
+display: none;
+margin-top: 30px;
+padding-top: 25px;
+border-top: 1px solid #ffffff20;
+}
+
+#resultArea h3 {
+color: #c084fc;
+}
+
+#resultArea video {
+max-width: 360px;
+margin: 15px auto;
+}
+
+.download {
+display: inline-block;
+text-decoration: none;
+color: white;
+background: linear-gradient(100deg,#9333ea,#c026d3);
+border-radius: 10px;
+padding: 13px 20px;
+font-size: 13px;
+font-weight: 800;
+}
+
 .note {
 text-align: center;
 color: #81778f;
 font-size: 11px;
 margin-top: 25px;
 }
+
 footer {
 text-align: center;
 padding: 25px;
@@ -184,6 +284,7 @@ color: #72677f;
 font-size: 11px;
 border-top: 1px solid #ffffff12;
 }
+
 @media(max-width:650px) {
 header { padding: 17px 5%; }
 .logo { font-size: 23px; }
@@ -195,18 +296,26 @@ h1 { letter-spacing: -2px; }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">CLIPSSY<span>CO</span><small>ARTIFICIAL INTELLIGENCE</small></div>
+<div class="logo">
+CLIPSSY<span>CO</span>
+<small>ARTIFICIAL INTELLIGENCE</small>
+</div>
 <div class="status">● AI STUDIO</div>
 </header>
 
 <main>
+
 <section class="hero">
 <div class="eyebrow">THE FUTURE OF CONTENT CREATION</div>
 <h1>Turn Videos Into<br><span>Viral Moments.</span></h1>
-<p class="subtitle">Upload once. Let AI find the moments worth watching.<br>Create clips ready for your next post.</p>
+<p class="subtitle">
+Upload once. Create clips. Get ready to post.
+<br>Powered by ClipssyCo.
+</p>
 </section>
 
 <section class="steps">
@@ -215,52 +324,102 @@ h1 { letter-spacing: -2px; }
 <h3>Upload Video</h3>
 <p>Choose your video file.</p>
 </div>
+
 <div class="step">
 <div class="number">STEP 02</div>
-<h3>AI Creates Clips</h3>
-<p>Find moments and add captions.</p>
+<h3>Create Clips</h3>
+<p>Process your video into vertical format.</p>
 </div>
+
 <div class="step">
 <div class="number">STEP 03</div>
 <h3>Publish</h3>
-<p>Review and share your clips.</p>
+<p>Review and download your clips.</p>
 </div>
 </section>
 
 <section class="panel">
+
 <div class="panel-title">Upload your content</div>
-<div class="panel-desc">Start with a video you own or have permission to edit and share.</div>
+<div class="panel-desc">
+Start with a video you own or have permission to edit and share.
+</div>
 
 <label class="upload" for="videoInput">
 <div class="upload-icon">↑</div>
 <strong>Drop your video here</strong>
-<p>or click to browse your files</p>
-<button type="button" onclick="document.getElementById('videoInput').click()">Choose Video</button>
+<p>or click below to browse your files</p>
+<button type="button"
+onclick="document.getElementById('videoInput').click()">
+Choose Video
+</button>
 </label>
 
 <input type="file" id="videoInput" accept="video/*">
+
 <div id="fileName"></div>
+
 <video id="preview" controls playsinline></video>
 
 <div class="actions">
-<button id="nextButton" disabled onclick="startNext()">Continue to AI Clipping →</button>
+<button id="nextButton" disabled>
+Create Vertical Clip →
+</button>
+</div>
+
+<div id="message"></div>
+
+<section id="resultArea">
+<h3>Your clip is ready!</h3>
+<p class="panel-desc">
+Preview your new vertical video below.
+</p>
+
+<video id="resultVideo" controls playsinline></video>
+
+<div class="actions">
+<a id="downloadLink" class="download" download="clipssyco-clip.mp4">
+Download Your Clip
+</a>
 </div>
 </section>
 
-<p class="note">CLIPSSYCO AI · CREATE SMARTER · CREATE FASTER</p>
+</section>
+
+<p class="note">
+CLIPSSYCO AI · CREATE SMARTER · CREATE FASTER
+</p>
+
 </main>
 
-<footer>© 2026 ClipssyCo AI. All rights reserved.</footer>
+<footer>
+© 2026 ClipssyCo AI. All rights reserved.
+</footer>
 
-<script>
+<script type="module">
+import { FFmpeg } from
+'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js';
+
+import { fetchFile, toBlobURL } from
+'https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/esm/index.js';
+
 const input = document.getElementById('videoInput');
 const preview = document.getElementById('preview');
 const fileName = document.getElementById('fileName');
 const nextButton = document.getElementById('nextButton');
-let selectedVideo = null;
+const message = document.getElementById('message');
+const resultArea = document.getElementById('resultArea');
+const resultVideo = document.getElementById('resultVideo');
+const downloadLink = document.getElementById('downloadLink');
 
-input.addEventListener('change', function() {
-const file = this.files[0];
+let selectedVideo = null;
+let ffmpeg = null;
+let previewURL = null;
+let resultURL = null;
+
+input.addEventListener('change', () => {
+const file = input.files[0];
+
 if (!file) return;
 
 if (!file.type.startsWith('video/')) {
@@ -269,73 +428,119 @@ nextButton.disabled = true;
 return;
 }
 
-if (selectedVideo) URL.revokeObjectURL(preview.src);
 selectedVideo = file;
-preview.src = URL.createObjectURL(file);
+
+if (previewURL) URL.revokeObjectURL(previewURL);
+
+previewURL = URL.createObjectURL(file);
+preview.src = previewURL;
 preview.style.display = 'block';
+
 fileName.textContent = 'Selected: ' + file.name;
+message.textContent = '';
+resultArea.style.display = 'none';
 nextButton.disabled = false;
 });
 
-function startNext() {
-if (!selectedVideo) return;
-alert('Your video is ready! The AI clipping engine is our next feature to build.');
-}
-</script>
-<script type="module">
-import { FFmpeg } from
-'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js';
+async function loadEngine() {
+if (ffmpeg) return;
 
-import { fetchFile } from
-'https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/esm/index.js';
+message.textContent = 'Loading video engine... This may take a minute.';
 
-window.clipssyEngine = {
-ffmpeg: null,
+ffmpeg = new FFmpeg();
 
-async load() {
-if (this.ffmpeg) return;
-
-const ffmpeg = new FFmpeg();
-
-ffmpeg.on('log', ({ message }) => {
-console.log('ClipssyCo:', message);
+ffmpeg.on('progress', ({ progress }) => {
+const percent = Math.round(progress * 100);
+message.textContent = 'Processing video: ' + percent + '%';
 });
+
+const baseURL =
+'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
 
 await ffmpeg.load({
-coreURL: 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm/ffmpeg-core.js',
-wasmURL: 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm/ffmpeg-core.wasm'
+coreURL: await toBlobURL(
+baseURL + '/ffmpeg-core.js',
+'text/javascript'
+),
+wasmURL: await toBlobURL(
+baseURL + '/ffmpeg-core.wasm',
+'application/wasm'
+)
 });
+}
 
-this.ffmpeg = ffmpeg;
-},
+async function createClip() {
+if (!selectedVideo) return;
 
-async processVideo(file) {
-await this.load();
+nextButton.disabled = true;
+resultArea.style.display = 'none';
 
-await this.ffmpeg.writeFile(
-'input.mp4',
-await fetchFile(file)
+try {
+await loadEngine();
+
+message.textContent = 'Preparing your video...';
+
+const extension =
+selectedVideo.name.split('.').pop().replace(/[^a-zA-Z0-9]/g, '') || 'mp4';
+
+const inputName = 'input.' + extension;
+
+await ffmpeg.writeFile(
+inputName,
+await fetchFile(selectedVideo)
 );
 
-await this.ffmpeg.exec([
-'-i', 'input.mp4',
+message.textContent = 'Creating your vertical clip...';
+
+const exitCode = await ffmpeg.exec([
+'-i', inputName,
 '-t', '30',
-'-vf', 'scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2',
+'-vf',
+'scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2,setsar=1',
 '-c:v', 'libx264',
 '-preset', 'ultrafast',
+'-pix_fmt', 'yuv420p',
 '-c:a', 'aac',
+'-b:a', '128k',
+'-movflags', '+faststart',
 'output.mp4'
 ]);
 
-const data = await this.ffmpeg.readFile('output.mp4');
-
-return URL.createObjectURL(
-new Blob([data.buffer], { type: 'video/mp4' })
-);
+if (exitCode !== 0) {
+throw new Error('Video conversion did not finish.');
 }
-};
 
-console.log('ClipssyCo video engine ready!');
+const data = await ffmpeg.readFile('output.mp4');
+
+if (resultURL) URL.revokeObjectURL(resultURL);
+
+resultURL = URL.createObjectURL(
+new Blob([data], { type: 'video/mp4' })
+);
+
+resultVideo.src = resultURL;
+downloadLink.href = resultURL;
+resultArea.style.display = 'block';
+
+message.textContent = 'Your vertical clip has been created!';
+
+resultArea.scrollIntoView({ behavior: 'smooth' });
+
+} catch (error) {
+console.error(error);
+
+message.textContent =
+'Something went wrong. Try a shorter or smaller video, or refresh the page.';
+
+} finally {
+nextButton.disabled = false;
+}
+}
+
+nextButton.addEventListener('click', createClip);
+
+console.log('ClipssyCo video processor initialized.');
 </script>
+
 </body>
 </html>
