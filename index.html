@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,104 +6,280 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ClipssyCo AI</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+--purple: #a855f7;
+--bright: #c084fc;
+--bg: #080610;
+--panel: #120d20;
+--muted: #a49bb5;
+}
 * { box-sizing: border-box; }
 body {
 margin: 0;
-background: #10101a;
+background:
+radial-gradient(ellipse at 50% -15%, #48206c 0%, transparent 42%),
+radial-gradient(circle at 90% 70%, #24103c 0%, transparent 35%),
+var(--bg);
 color: white;
-font-family: Arial, sans-serif;
+font-family: Inter, Arial, sans-serif;
+min-height: 100vh;
 }
 header {
+display: flex;
+justify-content: space-between;
+align-items: center;
 padding: 22px 7%;
-border-bottom: 1px solid #29293b;
-font-size: 23px;
-font-weight: bold;
+border-bottom: 1px solid #ffffff13;
+background: #090611aa;
 }
-header span { color: #a78bfa; }
+.logo {
+font-size: 29px;
+font-weight: 900;
+letter-spacing: -1.5px;
+}
+.logo span {
+color: var(--bright);
+text-shadow: 0 0 18px #a855f7;
+}
+.logo small {
+display: block;
+font-size: 9px;
+letter-spacing: 5px;
+color: #a99abf;
+margin-top: 3px;
+}
+.status {
+color: #c4a4ed;
+background: #a855f71c;
+border: 1px solid #a855f74d;
+padding: 9px 14px;
+border-radius: 30px;
+font-size: 11px;
+}
 main {
-max-width: 900px;
-margin: 55px auto;
-padding: 20px;
+max-width: 1100px;
+margin: auto;
+padding: 65px 22px 90px;
 }
-h1 { font-size: 38px; margin-bottom: 10px; }
-p { color: #aaaabd; }
-.upload {
-margin-top: 35px;
-padding: 45px 20px;
-border: 2px dashed #7958d8;
-border-radius: 18px;
-text-align: center;
-background: #191827;
+.hero { text-align: center; margin-bottom: 48px; }
+.eyebrow {
+color: #c084fc;
+font-size: 11px;
+letter-spacing: 4px;
+font-weight: 800;
 }
-button {
-background: #8b5cf6;
-border: 0;
-color: white;
-padding: 13px 23px;
-border-radius: 9px;
-font-weight: bold;
-cursor: pointer;
+h1 {
+font-size: clamp(38px, 7vw, 68px);
+line-height: 1.05;
+letter-spacing: -3px;
+margin: 18px 0;
 }
-button:hover { background: #7042d9; }
-input { margin: 20px 0; }
-.panel {
-background: #191827;
-border: 1px solid #303047;
-padding: 22px;
+h1 span {
+background: linear-gradient(90deg,#fff,#c084fc,#9333ea);
+-webkit-background-clip: text;
+color: transparent;
+}
+.subtitle {
+color: var(--muted);
+font-size: 15px;
+line-height: 1.7;
+}
+.steps {
+display: grid;
+grid-template-columns: repeat(3,1fr);
+gap: 15px;
+margin-bottom: 25px;
+}
+.step {
+background: #ffffff08;
+border: 1px solid #ffffff15;
 border-radius: 15px;
+padding: 17px;
+}
+.step.active {
+border-color: #a855f7;
+background: #a855f715;
+box-shadow: 0 0 25px #9333ea18;
+}
+.number {
+color: #c084fc;
+font-size: 11px;
+font-weight: 800;
+letter-spacing: 2px;
+}
+.step h3 { font-size: 14px; margin: 9px 0 5px; }
+.step p { color: var(--muted); font-size: 11px; margin: 0; }
+.panel {
+background: linear-gradient(145deg,#191027,#0e0a18);
+border: 1px solid #a855f73b;
+border-radius: 22px;
+padding: 30px;
+box-shadow: 0 20px 70px #0008, 0 0 35px #9333ea12;
+}
+.panel-title {
+font-size: 20px;
+font-weight: 800;
+margin-bottom: 7px;
+}
+.panel-desc { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+.upload {
+display: block;
+border: 1px dashed #a855f780;
+background: #a855f70b;
+border-radius: 16px;
+text-align: center;
+padding: 38px 15px;
+cursor: pointer;
+transition: .2s;
+}
+.upload:hover {
+background: #a855f71c;
+border-color: #d8b4fe;
+box-shadow: 0 0 30px #9333ea20;
+}
+.upload-icon {
+font-size: 34px;
+color: #c084fc;
+margin-bottom: 12px;
+}
+.upload strong { display: block; font-size: 15px; }
+.upload p { color: var(--muted); font-size: 12px; }
+input[type=file] { display: none; }
+button {
+border: 0;
+border-radius: 10px;
+padding: 14px 22px;
+color: white;
+background: linear-gradient(100deg,#9333ea,#c026d3);
+font-weight: 800;
+font-size: 13px;
+cursor: pointer;
+box-shadow: 0 0 22px #9333ea40;
+transition: .2s;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 0 30px #a855f780; }
+button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.actions { display: flex; justify-content: center; margin-top: 20px; }
+#fileName { color: #d8b4fe; font-size: 12px; margin-top: 14px; }
+video {
+display: none;
+width: 100%;
+max-height: 400px;
+margin-top: 20px;
+border-radius: 12px;
+background: black;
+}
+.note {
+text-align: center;
+color: #81778f;
+font-size: 11px;
 margin-top: 25px;
 }
-#status { color: #bda6ff; margin-top: 15px; }
+footer {
+text-align: center;
+padding: 25px;
+color: #72677f;
+font-size: 11px;
+border-top: 1px solid #ffffff12;
+}
+@media(max-width:650px) {
+header { padding: 17px 5%; }
+.logo { font-size: 23px; }
+main { padding-top: 45px; }
+.steps { grid-template-columns: 1fr; gap: 9px; }
+.step { padding: 13px 16px; }
+.panel { padding: 20px 15px; }
+h1 { letter-spacing: -2px; }
+}
 </style>
 </head>
 <body>
-<header>Clipssy<span>Co</span> AI</header>
+
+<header>
+<div class="logo">CLIPSSY<span>CO</span><small>ARTIFICIAL INTELLIGENCE</small></div>
+<div class="status">● AI STUDIO</div>
+</header>
+
 <main>
-<h1>Turn long videos into viral moments.</h1>
-<p>Your personal AI clipping studio. Create Shorts from your favorite videos.</p>
+<section class="hero">
+<div class="eyebrow">THE FUTURE OF CONTENT CREATION</div>
+<h1>Turn Videos Into<br><span>Viral Moments.</span></h1>
+<p class="subtitle">Upload once. Let AI find the moments worth watching.<br>Create clips ready for your next post.</p>
+</section>
 
-<div class="upload">
-<h2>Upload your video</h2>
-<p>Choose a video to start creating clips.</p>
-<input type="file" id="video" accept="video/*">
-<br>
-<button onclick="loadVideo()">Upload Video</button>
-<p id="status">No video selected yet.</p>
+<section class="steps">
+<div class="step active">
+<div class="number">STEP 01</div>
+<h3>Upload Video</h3>
+<p>Choose your video file.</p>
 </div>
+<div class="step">
+<div class="number">STEP 02</div>
+<h3>AI Creates Clips</h3>
+<p>Find moments and add captions.</p>
+</div>
+<div class="step">
+<div class="number">STEP 03</div>
+<h3>Publish</h3>
+<p>Review and share your clips.</p>
+</div>
+</section>
 
-<div class="panel">
-<h2>Your editing studio</h2>
-<p>Video preview</p>
-<video id="preview" controls style="width:100%;display:none;border-radius:10px"></video>
-<p>Clip length</p>
-<select id="duration">
-<option value="15">15 seconds</option>
-<option value="30">30 seconds</option>
-<option value="45">45 seconds</option>
-<option value="60">60 seconds</option>
-</select>
+<section class="panel">
+<div class="panel-title">Upload your content</div>
+<div class="panel-desc">Start with a video you own or have permission to edit and share.</div>
+
+<label class="upload" for="videoInput">
+<div class="upload-icon">↑</div>
+<strong>Drop your video here</strong>
+<p>or click to browse your files</p>
+<button type="button" onclick="document.getElementById('videoInput').click()">Choose Video</button>
+</label>
+
+<input type="file" id="videoInput" accept="video/*">
+<div id="fileName"></div>
+<video id="preview" controls playsinline></video>
+
+<div class="actions">
+<button id="nextButton" disabled onclick="startNext()">Continue to AI Clipping →</button>
 </div>
+</section>
+
+<p class="note">CLIPSSYCO AI · CREATE SMARTER · CREATE FASTER</p>
 </main>
 
-<script>
-let videoURL = null;
+<footer>© 2026 ClipssyCo AI. All rights reserved.</footer>
 
-function loadVideo() {
-const file = document.getElementById("video").files[0];
-if (!file) {
-document.getElementById("status").textContent = "Please choose a video first.";
+<script>
+const input = document.getElementById('videoInput');
+const preview = document.getElementById('preview');
+const fileName = document.getElementById('fileName');
+const nextButton = document.getElementById('nextButton');
+let selectedVideo = null;
+
+input.addEventListener('change', function() {
+const file = this.files[0];
+if (!file) return;
+
+if (!file.type.startsWith('video/')) {
+fileName.textContent = 'Please choose a video file.';
+nextButton.disabled = true;
 return;
 }
 
-if (videoURL) URL.revokeObjectURL(videoURL);
-videoURL = URL.createObjectURL(file);
+if (selectedVideo) URL.revokeObjectURL(preview.src);
+selectedVideo = file;
+preview.src = URL.createObjectURL(file);
+preview.style.display = 'block';
+fileName.textContent = 'Selected: ' + file.name;
+nextButton.disabled = false;
+});
 
-const preview = document.getElementById("preview");
-preview.src = videoURL;
-preview.style.display = "block";
-
-document.getElementById("status").textContent =
-"Video loaded: " + file.name;
+function startNext() {
+if (!selectedVideo) return;
+alert('Your video is ready! The AI clipping engine is our next feature to build.');
 }
 </script>
 </body>
